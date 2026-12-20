@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/vicinaehq/vicinae/refs/heads/main/extra/schemas/extension.json",
+  "name": "live-asr",
+  "title": "Live ASR",
+  "description": "常駐文字起こしサーバを購読して、話した内容をライブで表示する",
+  "categories": [
+    "Productivity"
+  ],
+  "license": "MIT",
+  "author": "boxfish",
+  "contributors": [],
+  "icon": "extension_icon.svg",
+  "platforms": [
+    "Linux"
+  ],
+  "private": true,
+  "commands": [
+    {
+      "name": "transcribe",
+      "title": "文字起こしを開始",
+      "description": "常駐文字起こしサーバを購読して、話した内容を表示する",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "socket-path",
+      "title": "ソケットパス",
+      "description": "live_asr サーバの Unix ソケット。空の場合は $XDG_RUNTIME_DIR/live-asr.sock を使う",
+      "required": false,
+      "type": "textfield"
+    }
+  ],
+  "scripts": {
+    "build": "vici build -o dist",
+    "dev": "vici develop",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@vicinae/api": "^0.31.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.0",
+    "typescript": "^5.9.2",
+    "vitest": "4.0.13"
+  }
+}

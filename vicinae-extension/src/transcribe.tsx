@@ -31,9 +31,9 @@ const MAX_TRANSCRIPT_COUNT = 200;
 const describeConnectionError = (error: LiveAsrConnectionError): string => {
   switch (error.code) {
     case "ENOENT":
-      return `ソケット ${error.socketPath} が見つかりません。live_asr serve を起動してください。`;
+      return `ソケット ${error.socketPath} が見つかりません。asr-sarashina serve を起動してください。`;
     case "ECONNREFUSED":
-      return `ソケット ${error.socketPath} に接続できません。live_asr serve が動いているか確認してください。`;
+      return `ソケット ${error.socketPath} に接続できません。asr-sarashina serve が動いているか確認してください。`;
     case "EACCES":
       return `ソケット ${error.socketPath} へのアクセスが拒否されました。`;
     default:

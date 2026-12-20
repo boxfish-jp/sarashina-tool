@@ -1,6 +1,6 @@
-# Live ASR（Vicinae 拡張）
+# ASR Sarashina（Vicinae 拡張）
 
-常駐している文字起こしサーバ（`live_asr serve`）に接続し、話した内容をリアルタイムに表示する Vicinae 拡張です。
+常駐している文字起こしサーバ（`asr-sarashina serve`）に接続し、話した内容をリアルタイムに表示する Vicinae 拡張です。
 
 ## 動作の流れ
 
@@ -16,14 +16,14 @@
 ## 必要なもの
 
 - Vicinae
-- 文字起こしサーバ: リポジトリのルートで `live_asr serve` を起動しておく（または home-manager の systemd ユーザーサービス）
+- 文字起こしサーバ: リポジトリのルートで `asr-sarashina serve` を起動しておく（または home-manager の systemd ユーザーサービス）
 - Node.js 20 以上（開発・ビルド時のみ）
 
 UI の表示・操作は実際の Vicinae 上では未検証です（ビルドと型チェックのみ確認済み）。
 
 ## 設定
 
-拡張の設定（Preferences）の「ソケットパス」で接続先を指定できます。空の場合は `$XDG_RUNTIME_DIR/live-asr.sock`（未設定時は `/tmp/live-asr-<uid>.sock`）を使います。サーバを別のパスで起動した場合はここに合わせてください。
+拡張の設定（Preferences）の「ソケットパス」で接続先を指定できます。空の場合は `$XDG_RUNTIME_DIR/asr-sarashina.sock`（未設定時は `/tmp/asr-sarashina-<uid>.sock`）を使います。サーバを別のパスで起動した場合はここに合わせてください。
 
 ## 開発
 
@@ -60,10 +60,10 @@ nix build .#vicinae-extension
 どちらの成果物も `transcribe.js` / `package.json` / `assets/` という同じレイアウトです（npm は `vicinae-extension/dist/`、Nix はリポジトリのルートの `result`）。Vicinae の拡張ディレクトリへ配置してください:
 
 ```bash
-mkdir -p ~/.local/share/vicinae/extensions/live-asr
-cp -r vicinae-extension/dist/* ~/.local/share/vicinae/extensions/live-asr/
+mkdir -p ~/.local/share/vicinae/extensions/asr-sarashina
+cp -r vicinae-extension/dist/* ~/.local/share/vicinae/extensions/asr-sarashina/
 # または
-cp -r result/* ~/.local/share/vicinae/extensions/live-asr/
+cp -r result/* ~/.local/share/vicinae/extensions/asr-sarashina/
 ```
 
 `nix build --no-link --print-out-paths` を使えば `result` シンボリックリンクを作らずに出力パスを取得できます。

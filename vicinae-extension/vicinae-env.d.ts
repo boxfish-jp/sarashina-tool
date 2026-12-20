@@ -6,14 +6,14 @@
  */
 
 type ExtensionPreferences = {
-  /** ソケットパス - live_asr サーバの Unix ソケット。空の場合は $XDG_RUNTIME_DIR/live-asr.sock を使う */
+  /** ソケットパス - ASR Sarashina サーバの Unix ソケット。空の場合は $XDG_RUNTIME_DIR/asr-sarashina.sock を使う */
 	"socket-path"?: string;
 }
 
 declare type Preferences = ExtensionPreferences
 
 declare namespace Preferences {
-  /** Command: 文字起こしを開始 */
+  /** Command: ASR Sarashina で文字起こし */
 	export type Transcribe = Omit<ExtensionPreferences, never> & {
 		
 	}
@@ -24,7 +24,7 @@ declare namespace ToolPreferences {
 }
 
 declare namespace Arguments {
-  /** Command: 文字起こしを開始 */
+  /** Command: ASR Sarashina で文字起こし */
 	export type Transcribe = {
 		
 	}

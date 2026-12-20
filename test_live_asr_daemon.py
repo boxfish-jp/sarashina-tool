@@ -110,7 +110,7 @@ def _can_connect(socket_path: Path) -> bool:
 
 @pytest.fixture
 def daemon_harness(tmp_path: Path) -> Iterator[DaemonHarness]:
-    harness = DaemonHarness(tmp_path / "live-asr.sock")
+    harness = DaemonHarness(tmp_path / "asr-sarashina.sock")
     harness.server = daemon.TranscriptionServer(
         socket_path=harness.socket_path,
         frame_source_factory=harness.create_frame_source,
@@ -195,11 +195,11 @@ def test_encode_event_returns_utf8_json_line() -> None:
 
 
 def test_default_socket_path_uses_xdg_runtime_directory() -> None:
-    assert daemon.default_socket_path({"XDG_RUNTIME_DIR": "/run/user/1234"}) == Path("/run/user/1234/live-asr.sock")
+    assert daemon.default_socket_path({"XDG_RUNTIME_DIR": "/run/user/1234"}) == Path("/run/user/1234/asr-sarashina.sock")
 
 
 def test_default_socket_path_falls_back_to_temporary_directory() -> None:
-    assert daemon.default_socket_path({}) == Path(f"/tmp/live-asr-{os.getuid()}.sock")
+    assert daemon.default_socket_path({}) == Path(f"/tmp/asr-sarashina-{os.getuid()}.sock")
 
 
 def test_main_dispatches_daemon_subcommands() -> None:
@@ -211,7 +211,7 @@ def test_main_dispatches_daemon_subcommands() -> None:
 def test_serve_requires_an_api_key(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setattr(daemon, "resolve_api_key", lambda: None)
     argument_parser = daemon.build_daemon_argument_parser()
-    args = argument_parser.parse_args(["serve", "--socket-path", str(tmp_path / "live-asr.sock")])
+    args = argument_parser.parse_args(["serve", "--socket-path", str(tmp_path / "asr-sarashina.sock")])
     assert daemon.run_serve(argument_parser, args) == live_asr.ExitCode.INPUT_ERROR
 
 
@@ -376,7 +376,7 @@ def test_unwritable_socket_directory_fails_cleanly(tmp_path: Path) -> None:
     socket_directory.mkdir()
     socket_directory.chmod(0o555)
     server = daemon.TranscriptionServer(
-        socket_path=socket_directory / "live-asr.sock",
+        socket_path=socket_directory / "asr-sarashina.sock",
         frame_source_factory=_make_unused_frame_source,
         segmenter_factory=live_asr.UtteranceSegmenter,
         transcribe=lambda utterance_pcm: live_asr.Transcription(text=""),

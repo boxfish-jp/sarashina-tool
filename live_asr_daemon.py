@@ -38,7 +38,7 @@ from live_asr import (
 MAX_CLIENT_MESSAGE_BYTES = 64 * 1024
 MAX_PENDING_EVENTS = 100
 SOCKET_FILE_UMASK = 0o177
-DEFAULT_SOCKET_FILE_NAME = "live-asr.sock"
+DEFAULT_SOCKET_FILE_NAME = "asr-sarashina.sock"
 CLIENT_MESSAGE_TYPES = frozenset({"subscribe", "unsubscribe", "status"})
 CAPTURE_JOIN_TIMEOUT_SECONDS = 5
 CONNECTION_JOIN_TIMEOUT_SECONDS = 5
@@ -122,7 +122,7 @@ def default_socket_path(environ: Mapping[str, str] | None = None) -> Path:
     runtime_directory = source_environ.get("XDG_RUNTIME_DIR", "").strip()
     if runtime_directory:
         return Path(runtime_directory) / DEFAULT_SOCKET_FILE_NAME
-    return Path(f"/tmp/live-asr-{os.getuid()}.sock")
+    return Path(f"/tmp/asr-sarashina-{os.getuid()}.sock")
 
 
 def format_iso8601_timestamp() -> str:
@@ -519,13 +519,13 @@ def add_socket_path_argument(argument_parser: argparse.ArgumentParser) -> None:
         type=Path,
         help=(
             f"Unix socket path (default: $XDG_RUNTIME_DIR/{DEFAULT_SOCKET_FILE_NAME}, "
-            f"or /tmp/live-asr-<uid>.sock when XDG_RUNTIME_DIR is unset)"
+            f"or /tmp/asr-sarashina-<uid>.sock when XDG_RUNTIME_DIR is unset)"
         ),
     )
 
 
 def build_daemon_argument_parser() -> argparse.ArgumentParser:
-    argument_parser = argparse.ArgumentParser(prog="live_asr", description="Resident transcription server and its clients")
+    argument_parser = argparse.ArgumentParser(prog="asr-sarashina", description="Resident transcription server and its clients")
     subparsers = argument_parser.add_subparsers(dest="command", required=True)
     serve_parser = subparsers.add_parser("serve", help="run the resident transcription server")
     add_socket_path_argument(serve_parser)

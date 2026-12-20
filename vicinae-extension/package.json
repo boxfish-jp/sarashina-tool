@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/vicinaehq/vicinae/refs/heads/main/extra/schemas/extension.json",
-  "name": "live-asr",
-  "title": "Live ASR",
+  "name": "asr-sarashina",
+  "title": "ASR Sarashina",
   "description": "常駐文字起こしサーバを購読して、話した内容をライブで表示する",
   "categories": [
     "Productivity"
@@ -17,7 +17,7 @@
   "commands": [
     {
       "name": "transcribe",
-      "title": "文字起こしを開始",
+      "title": "ASR Sarashina で文字起こし",
       "description": "常駐文字起こしサーバを購読して、話した内容を表示する",
       "mode": "view"
     }
@@ -26,7 +26,7 @@
     {
       "name": "socket-path",
       "title": "ソケットパス",
-      "description": "live_asr サーバの Unix ソケット。空の場合は $XDG_RUNTIME_DIR/live-asr.sock を使う",
+      "description": "ASR Sarashina サーバの Unix ソケット。空の場合は $XDG_RUNTIME_DIR/asr-sarashina.sock を使う",
       "required": false,
       "type": "textfield"
     }

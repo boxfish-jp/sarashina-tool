@@ -40,7 +40,7 @@ const waitFor = async (condition: () => boolean, timeoutMillis = 2000): Promise<
 };
 
 const startTestServer = async (): Promise<TestServer> => {
-  const directory = mkdtempSync(join(tmpdir(), "live-asr-extension-test-"));
+  const directory = mkdtempSync(join(tmpdir(), "asr-sarashina-extension-test-"));
   const socketPath = join(directory, "test.sock");
   const receivedMessages: string[] = [];
   const clientSockets: Socket[] = [];
@@ -265,13 +265,13 @@ describe("resolveSocketPath", () => {
 
   it("指定値と空白のみの指定を解決する", () => {
     process.env.XDG_RUNTIME_DIR = "/run/user/1000";
-    expect(resolveSocketPath("  ")).toBe("/run/user/1000/live-asr.sock");
+    expect(resolveSocketPath("  ")).toBe("/run/user/1000/asr-sarashina.sock");
     expect(resolveSocketPath("/custom/live.sock")).toBe("/custom/live.sock");
   });
 
   it("XDG_RUNTIME_DIR が無い場合は uid 付きの tmp に倒す", () => {
     delete process.env.XDG_RUNTIME_DIR;
     const userId = typeof process.getuid === "function" ? process.getuid() : 0;
-    expect(resolveSocketPath("")).toBe(`/tmp/live-asr-${userId}.sock`);
+    expect(resolveSocketPath("")).toBe(`/tmp/asr-sarashina-${userId}.sock`);
   });
 });

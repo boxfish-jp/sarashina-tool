@@ -20,7 +20,7 @@
           '';
         in
         packagePkgs.writeShellApplication {
-          name = "live_asr";
+          name = "asr-sarashina";
           runtimeInputs = [
             (packagePkgs.python3.withPackages (ps: [
               ps.requests
@@ -33,12 +33,12 @@
           '';
         };
       live_asr = mkLiveAsrPackage pkgs;
-      vicinaeExtension = pkgs.buildNpmPackage {
-        pname = "vicinae-extension-live-asr";
+      mkVicinaeExtensionPackage = packagePkgs: packagePkgs.buildNpmPackage {
+        pname = "vicinae-extension-asr-sarashina";
         version = "0.1.0";
-        src = pkgs.lib.fileset.toSource {
+        src = packagePkgs.lib.fileset.toSource {
           root = ./vicinae-extension;
-          fileset = pkgs.lib.fileset.unions [
+          fileset = packagePkgs.lib.fileset.unions [
             ./vicinae-extension/package.json
             ./vicinae-extension/package-lock.json
             ./vicinae-extension/tsconfig.json
@@ -46,8 +46,8 @@
             ./vicinae-extension/assets
           ];
         };
-        nodejs = pkgs.nodejs_22;
-        npmDepsHash = "sha256-cDDFI3zQPFu+ROPuuDnMKT7kDuuyXt54CXQyuL3ubCQ=";
+        nodejs = packagePkgs.nodejs_22;
+        npmDepsHash = "sha256-SawhwqdutvRewiYu1rJPuqTv9EJZZrkVXL6nqQetBIM=";
         installPhase = ''
           runHook preInstall
           mkdir -p $out
@@ -55,6 +55,7 @@
           runHook postInstall
         '';
       };
+      vicinaeExtension = mkVicinaeExtensionPackage pkgs;
     in
     {
       packages.${system} = {
@@ -63,9 +64,11 @@
       };
       apps.${system}.default = {
         type = "app";
-        program = "${live_asr}/bin/live_asr";
+        program = "${live_asr}/bin/asr-sarashina";
       };
-      homeModules.default = import ./home-manager/live-asr.nix { inherit mkLiveAsrPackage; };
+      homeModules.default = import ./home-manager/asr-sarashina.nix {
+        inherit mkLiveAsrPackage mkVicinaeExtensionPackage;
+      };
       devShells.${system} = {
         default = pkgs.mkShell {
           packages = [

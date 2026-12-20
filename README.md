@@ -1,4 +1,4 @@
-# live_asr
+# ASR Sarashina
 
 PipeWire 経由でマイク入力を受け取り、1 発言ずつ音声認識して、結果テキストを `stdout` に出力します。常駐サーバとして起動し、複数のクライアントで結果を共有することもできます。
 
@@ -108,10 +108,10 @@ nix run . -- status
 出力例:
 
 ```text
-transcribing: True  subscribers: 1  socket: /run/user/1000/live-asr.sock
+transcribing: True  subscribers: 1  socket: /run/user/1000/asr-sarashina.sock
 ```
 
-ソケットは既定で `$XDG_RUNTIME_DIR/live-asr.sock`(未設定なら `/tmp/live-asr-<uid>.sock`)に作られ、所有者だけがアクセスできます。`--socket-path` で変更できます。同じソケットで 2 つ目のサーバを起動すると失敗します。
+ソケットは既定で `$XDG_RUNTIME_DIR/asr-sarashina.sock`(未設定なら `/tmp/asr-sarashina-<uid>.sock`)に作られ、所有者だけがアクセスできます。`--socket-path` で変更できます。同じソケットで 2 つ目のサーバを起動すると失敗します。
 
 マイクを指定する場合:
 
@@ -144,7 +144,7 @@ Unix ドメインソケット上の JSON Lines(1 行 1 メッセージ、1 行�
 
 ```nix
 {
-  inputs.live-asr.url = "path:/path/to/asr-test";
+  inputs.asr-sarashina.url = "path:/path/to/asr-test";
 }
 ```
 
@@ -153,11 +153,11 @@ Unix ドメインソケット上の JSON Lines(1 行 1 メッセージ、1 行�
 ```nix
 # 外側の flake.nix
 {
-  outputs = { home-manager, live-asr, ... }: {
+  outputs = { home-manager, asr-sarashina, ... }: {
     homeConfigurations.example = home-manager.lib.homeManagerConfiguration {
       # pkgs = ...;
       modules = [ ./home.nix ];
-      extraSpecialArgs = { inherit live-asr; };
+      extraSpecialArgs = { inherit asr-sarashina; };
     };
   };
 }
@@ -167,10 +167,10 @@ Unix ドメインソケット上の JSON Lines(1 行 1 メッセージ、1 行�
 
 ```nix
 # home.nix
-{ live-asr, ... }:
+{ asr-sarashina, ... }:
 {
-  imports = [ live-asr.homeModules.default ];
-  services.live-asr = {
+  imports = [ asr-sarashina.homeModules.default ];
+  services.asr-sarashina = {
     enable = true;
     pwCatTarget = "alsa_input.usb-Roland_TRI-CAPTURE-00.iec958-stereo";
     workingDirectory = "/path/to/asr-test";
@@ -180,21 +180,35 @@ Unix ドメインソケット上の JSON Lines(1 行 1 メッセージ、1 行�
 
 `workingDirectory` は `.env` を置くディレクトリを指定します。デーモン自身が API キーを読みます。`.env` は `chmod 600` にしてください。
 
-`environmentFile` を使う場合、systemd は `export KEY=value` 形式を解釈しないので、`KEY=value` 形式のファイルを絶対パスで指定します。`./.env` のような Nix パスを渡すと全ユーザーが読める Nix ストアにコピーされるため、`/run/user/<uid>/live-asr.env` などストア外に置いてください。`$HOME` は systemd では展開されません。
+`environmentFile` を使う場合、systemd は `export KEY=value` 形式を解釈しないので、`KEY=value` 形式のファイルを絶対パスで指定します。`./.env` のような Nix パスを渡すと全ユーザーが読める Nix ストアにコピーされるため、`/run/user/<uid>/asr-sarashina.env` などストア外に置いてください。`$HOME` は systemd では展開されません。
 
 `socketPath` を変えた場合は、`listen` / `status` にも `--socket-path` を指定してください。
+
+Vicinae 拡張も home-manager で登録できます。
+
+```nix
+services.asr-sarashina = {
+  enable = true;
+  vicinaeExtension.enable = true;
+  # vicinaeExtension.directoryName = "asr-sarashina-0";
+};
+```
+
+`home-manager switch` の後、`~/.local/share/vicinae/extensions/asr-sarashina-0` が Nix ストアへのリンクとして現れます。Vicinae が起動中なら再起動して読み込ませてください。`vici develop` の開発セッションは既定で `asr-sarashina` ディレクトリを使うため、衝突を避けて `directoryName` の既定値を `asr-sarashina-0` にしています。ソケットパスなどの拡張の設定は Vicinae の UI から行ってください。
 
 `Install.WantedBy` により activation で自動起動するので、通常は次のとおりです。
 
 ```bash
 home-manager switch
-systemctl --user status live-asr.service
-journalctl --user -u live-asr
-live_asr listen
-live_asr status
+systemctl --user status asr-sarashina.service
+journalctl --user -u asr-sarashina
+asr-sarashina listen
+asr-sarashina status
 ```
 
-手動で起動する場合は `systemctl --user start live-asr.service` です。
+手動で起動する場合は `systemctl --user start asr-sarashina.service` です。
+
+以前の `services.live-asr` / `live-asr.service` / `live-asr.sock` から移行する場合は、先に旧ユニットを停止・無効化してください（`systemctl --user disable --now live-asr.service`）。
 
 CLI のオプションは `--help`、home-manager モジュールのオプションは home-manager のマニュアルで確認できます。
 

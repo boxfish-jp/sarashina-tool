@@ -61,10 +61,10 @@ export const resolveSocketPath = (socketPathPreference: string): string => {
   }
   const runtimeDirectory = (process.env.XDG_RUNTIME_DIR ?? "").trim();
   if (runtimeDirectory.length > 0) {
-    return `${runtimeDirectory}/live-asr.sock`;
+    return `${runtimeDirectory}/asr-sarashina.sock`;
   }
   const userId = typeof process.getuid === "function" ? process.getuid() : 0;
-  return `/tmp/live-asr-${userId}.sock`;
+  return `/tmp/asr-sarashina-${userId}.sock`;
 };
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
